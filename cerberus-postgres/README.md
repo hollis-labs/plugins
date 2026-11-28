@@ -92,7 +92,19 @@ references; the plugin result carries database, schema and role names. No
 password or credential-bearing connection string is returned. Applications use
 the database/login metadata and resolve their assigned credential reference
 through the approved secret flow. Migrations must **SET ROLE the returned owner**
-so objects and default privileges belong to that role. Runtime gets schema
+so objects and default privileges belong to that role.
+
+**Running a migration tool.** The migration login has no rights until it takes the owner role
+(`NOINHERIT`, `SET` only), and its role-level `search_path` starts with `pg_catalog` so that a
+schema cannot shadow built-ins. Tools that issue unqualified DDL, such as goose creating its
+version table before any migration runs, therefore need the migration *connection* to opt in:
+pass `search_path=<schema>,pg_catalog` and `role=<owner role>` as connection startup parameters
+on the migration DSN only (for a URL: `...?sslmode=verify-full&search_path=app,pg_catalog&role=<owner>`).
+Without the `search_path` parameter an unqualified `CREATE TABLE` targets `pg_catalog` and fails
+with "permission denied for schema pg_catalog"; Postgres also drops a schema from the effective
+path when the role cannot use it. Do not work around this with `ALTER ROLE ... SET role` or
+`SET search_path` on the login: that gives the login rights outside a migration. The runtime DSN
+takes no such parameters. `TestScratchLifecycle` covers it. Runtime gets schema
 USAGE, table SELECT/INSERT/UPDATE/DELETE, and sequence USAGE/SELECT. It cannot
 CREATE/TEMP, become the owner/migration/privilege role, or inherit administrative
 role flags. Owner-created functions do not grant PUBLIC EXECUTE by default.

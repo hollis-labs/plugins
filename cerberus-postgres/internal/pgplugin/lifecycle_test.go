@@ -92,6 +92,21 @@ func TestScratchLifecycle(t *testing.T) {
 		pc.RuntimeParams["application_name"] = consumer
 		return pgx.ConnectConfig(ctx, pc)
 	}
+	connectWithParams := func(user, password, database, consumer string, params map[string]string) (*pgx.Conn, error) {
+		cfg := adminConfig
+		cfg.User = user
+		cfg.Password = password
+		cfg.Database = database
+		pc, err := connectionConfig(cfg)
+		if err != nil {
+			return nil, err
+		}
+		pc.RuntimeParams["application_name"] = consumer
+		for k, v := range params {
+			pc.RuntimeParams[k] = v
+		}
+		return pgx.ConnectConfig(ctx, pc)
+	}
 	admin, err := connect("postgres", adminConfig.Password, "postgres", "fixture_admin")
 	if err != nil {
 		t.Fatal(err)
@@ -212,6 +227,21 @@ func TestScratchLifecycle(t *testing.T) {
 		}
 	}
 	deny(migration, `CREATE TABLE app.before_set_role(id int)`)
+	// A migration tool that issues unqualified DDL (goose's version table) opts in with connection
+	// parameters; the login itself keeps no rights until it does (checked just above and below).
+	tool, err := connectWithParams(p.MigrationLogin, values["migration_password"], p.Database, "migration_tool",
+		map[string]string{"search_path": p.Schema + ",pg_catalog", "role": p.OwnerRole})
+	if err != nil {
+		t.Fatal("migration connection with startup parameters failed")
+	}
+	defer closeConn(tool)
+	mustExec(tool, `CREATE TABLE tool_version(id int)`)
+	var toolOwner string
+	if tool.QueryRow(ctx, `SELECT tableowner FROM pg_tables WHERE schemaname=$1 AND tablename='tool_version'`, p.Schema).Scan(&toolOwner) != nil || toolOwner != p.OwnerRole {
+		t.Fatal("unqualified DDL over the startup parameters did not create an owner-owned table in the app schema")
+	}
+	mustExec(runtime, `INSERT INTO app.tool_version(id) VALUES (1)`)
+	mustExec(tool, `DROP TABLE tool_version`)
 	mustExec(migration, "SET ROLE "+ident(p.OwnerRole))
 	mustExec(migration, `CREATE TABLE app.items(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, body text, embedding app.vector(3))`)
 	mustExec(migration, `CREATE FUNCTION app.private_function() RETURNS int LANGUAGE sql AS 'SELECT 1'`)
