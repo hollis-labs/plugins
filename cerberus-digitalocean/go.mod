@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/cerberus-digitalocean
 
-go 1.26.8
+go 1.26.12
 
 require (
 	github.com/digitalocean/godo v1.206.0

@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/cerberus-cloudflare
 
-go 1.26.8
+go 1.26.12
 
 require (
 	github.com/cloudflare/cloudflare-go/v4 v4.6.0

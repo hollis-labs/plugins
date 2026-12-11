@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/cerberus-fail2ban
 
-go 1.26.8
+go 1.26.12
 
 require (
 	github.com/hollis-labs/cerberus v0.5.0-beta.1.0.20261009054531-02ac61b86b4e

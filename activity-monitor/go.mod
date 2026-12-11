@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/activity-monitor
 
-go 1.26.9
+go 1.26.12
 
 require (
 	github.com/hollis-labs/libs/harness/core v0.12.0
