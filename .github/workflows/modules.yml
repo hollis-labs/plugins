@@ -59,6 +59,7 @@ jobs:
           cache-dependency-path: |
             ${{ matrix.module }}/go.mod
             ${{ matrix.module }}/go.sum
+          cache: false   # self-hosted: the module cache persists on the builder
 
       - name: vet
         run: go vet ./...
