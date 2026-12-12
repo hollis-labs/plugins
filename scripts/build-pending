@@ -33,3 +33,10 @@ nanite-oembed nanite host application has not adopted the current libs (module p
 station-atlas-server station host application has not adopted the current libs (module paths and versions); adopted when the host is booted
 gmail fragments-engine host application has not adopted the current libs (module paths and versions); adopted when the host is booted
 webhook fragments-engine host application has not adopted the current libs (module paths and versions); adopted when the host is booted
+tangent-chat-agent tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-github tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-messaging tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-portfolio tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-runner tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-tesseract tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
+tangent-torque tangent host application is parked (archived 2026-11-23; github.com/hollis-labs/tangent no longer resolves); excluded until Tangent is restored
