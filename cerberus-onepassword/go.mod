@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/cerberus-onepassword
 
-go 1.26.8
+go 1.26.12
 
 require (
 	github.com/1password/onepassword-sdk-go v0.4.1

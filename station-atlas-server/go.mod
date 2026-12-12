@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/station-atlas-server
 
-go 1.26.8
+go 1.26.12
 
 require github.com/hollis-labs/libs/mcp/plugin-mcp/go-mcp v0.7.0
 

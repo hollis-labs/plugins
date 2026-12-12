@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/cerberus-postgres-data
 
-go 1.26.9
+go 1.26.12
 
 require (
 	github.com/hollis-labs/cerberus v0.5.0-beta.1.0.20261019164601-b27ec0f4e01e

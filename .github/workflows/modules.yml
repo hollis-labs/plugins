@@ -22,7 +22,7 @@ concurrency:
 jobs:
   plan:
     name: plan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, build]
     outputs:
       modules: ${{ steps.plan.outputs.modules }}
     steps:
@@ -39,7 +39,7 @@ jobs:
     name: ${{ matrix.module }}
     needs: plan
     if: needs.plan.outputs.modules != '[]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, build]
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +59,7 @@ jobs:
           cache-dependency-path: |
             ${{ matrix.module }}/go.mod
             ${{ matrix.module }}/go.sum
+          cache: false   # self-hosted: the module cache persists on the builder
 
       - name: vet
         run: go vet ./...
