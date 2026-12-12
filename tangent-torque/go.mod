@@ -1,6 +1,6 @@
 module github.com/hollis-labs/plugins/tangent-torque
 
-go 1.26.12
+go 1.26.11
 
 require (
 	github.com/hollis-labs/libs/mcp/plugin-mcp v0.6.0
